@@ -1,0 +1,2 @@
+This file proves control of this folder.
+beacon-74f2e5bf8e43de58d6debc32b1774e78
