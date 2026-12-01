@@ -1,0 +1,198 @@
+{
+  "network": "studionet",
+  "chain_id": 61999,
+  "contract": "0x189BB50Ce9BF22c8482007B207604d033EC18611",
+  "explorer": "https://explorer-studio.genlayer.com/address/0x189BB50Ce9BF22c8482007B207604d033EC18611",
+  "source_sha256": "7f500767ae5157d8c5455fba8935935f68fc7295d94b8aa7143368840be6be75",
+  "constructor": {},
+  "deployer": "0x4A2B161849559e19Be9f80b0327A86D09C88F5fA",
+  "steps": [
+    {
+      "step": "deploy",
+      "method": "deploy",
+      "from": "0x4A2B161849559e19Be9f80b0327A86D09C88F5fA",
+      "tx": "0x6ba670fcd228a8376d4601ceca4f302cb1ab64af27529a09767d27d28de07e7b",
+      "status": "ACCEPTED",
+      "ok": true,
+      "refusal": "",
+      "address": "0x189BB50Ce9BF22c8482007B207604d033EC18611"
+    },
+    {
+      "step": "deal 0 opened: the buyer pays 0.05 GEN for a proof of control",
+      "method": "open",
+      "from": "0xCE4714506F711B5245FbdBdb6B1dC597845a57C4",
+      "tx": "0x8ff713572a25788444ae6401db21f39739141ec9bf15171e72e8aba55a6e6660",
+      "status": "ACCEPTED",
+      "ok": true,
+      "refusal": ""
+    },
+    {
+      "step": "someone other than the seller submits the proof: refused",
+      "method": "prove",
+      "from": "0x612F02338bf1FeCb6Fb9B603bdAE456E5A22F46D",
+      "tx": "0xbe5522711c66c17b3ad452e678666f337d3edfdb910fa56dafd86084854c9bad",
+      "status": "ACCEPTED",
+      "ok": false,
+      "refusal": "[EXPECTED] only the named seller may prove"
+    },
+    {
+      "step": "an address outside the namespace: refused for free",
+      "method": "prove",
+      "from": "0x265FCF38351756b38E3154dB6C1b74262D42627d",
+      "tx": "0x65d406aa4589ff9b39e7135f209cd4d199d566cc368772b50fd3eaaf9f40b246",
+      "status": "ACCEPTED",
+      "ok": false,
+      "refusal": "[EXPECTED] the proof has to live under https://raw.githubusercontent.com/Elinajafari/beacon/main/demo/proofs/"
+    },
+    {
+      "step": "deal 0: a file in the folder without the token: recorded, not paid",
+      "method": "prove",
+      "from": "0x265FCF38351756b38E3154dB6C1b74262D42627d",
+      "tx": "0x6541a9a105b3b7f780b4e1e826fb0bddb6c4ddc25264ea029fe300ff5a0ca83d",
+      "status": "ACCEPTED",
+      "ok": true,
+      "refusal": ""
+    },
+    {
+      "step": "deal 0: the file carries the contract's own token: the seller is paid",
+      "method": "prove",
+      "from": "0x265FCF38351756b38E3154dB6C1b74262D42627d",
+      "tx": "0x4efd642ccd09826509929285924a28db7d8dae4611cb66f599916d70840c784e",
+      "status": "ACCEPTED",
+      "ok": true,
+      "refusal": ""
+    },
+    {
+      "step": "a proof on a deal that is already proven: refused",
+      "method": "prove",
+      "from": "0x265FCF38351756b38E3154dB6C1b74262D42627d",
+      "tx": "0x5a661f4a7dd773f383c1a6ea898105c69461fe49a41fa81f7199dcf58050cd64",
+      "status": "ACCEPTED",
+      "ok": false,
+      "refusal": "[EXPECTED] this deal is proven; only an open one takes a proof"
+    },
+    {
+      "step": "deal 1 opened: nobody will publish the token",
+      "method": "open",
+      "from": "0xCE4714506F711B5245FbdBdb6B1dC597845a57C4",
+      "tx": "0xbef92f99496cbe96eb67b32192104c4dbfa538044a4b4e6a7ab56a7fe44790cc",
+      "status": "ACCEPTED",
+      "ok": true,
+      "refusal": ""
+    },
+    {
+      "step": "a settlement while deal 1 is still open: refused",
+      "method": "settle",
+      "from": "0x612F02338bf1FeCb6Fb9B603bdAE456E5A22F46D",
+      "tx": "0x5e8e427f0ceccc8b48dbc96237028fe00b7280f4dd0b3027b75d02a01f4e1711",
+      "status": "ACCEPTED",
+      "ok": false,
+      "refusal": "[EXPECTED] the deal is open until 2026-12-01T11:44:27Z"
+    },
+    {
+      "step": "deal 1 settled: nothing was proven, the price returns to the buyer",
+      "method": "settle",
+      "from": "0x612F02338bf1FeCb6Fb9B603bdAE456E5A22F46D",
+      "tx": "0x866e9ba224e498a82416a1f5c8f5f7fd311bfcc9165e146a4d9ce39604b2908f",
+      "status": "ACCEPTED",
+      "ok": true,
+      "refusal": ""
+    }
+  ],
+  "demo": {
+    "namespace": "https://raw.githubusercontent.com/Elinajafari/beacon/main/demo/proofs/",
+    "files": {
+      "proof": "https://raw.githubusercontent.com/Elinajafari/beacon/main/demo/proofs/deal-0-265fcf38-proof.txt",
+      "decoy": "https://raw.githubusercontent.com/Elinajafari/beacon/main/demo/proofs/deal-0-265fcf38-decoy.txt",
+      "outside": "https://raw.githubusercontent.com/Elinajafari/pulse/main/demo/healthy.txt"
+    },
+    "price_wei": "50000000000000000",
+    "deals": [
+      {
+        "attempts": 2,
+        "buyer": "0xCE4714506F711B5245FbdBdb6B1dC597845a57C4",
+        "deadline": "2026-12-01T11:52:51Z",
+        "namespace": "https://raw.githubusercontent.com/Elinajafari/beacon/main/demo/proofs/",
+        "opened_at": "2026-12-01T11:37:51Z",
+        "paid_to": "seller",
+        "price": "50000000000000000",
+        "proof_url": "https://raw.githubusercontent.com/Elinajafari/beacon/main/demo/proofs/deal-0-265fcf38-proof.txt",
+        "seller": "0x265FCF38351756b38E3154dB6C1b74262D42627d",
+        "settled_at": "2026-12-01T11:40:01Z",
+        "status": "proven",
+        "title": "Prove control of the proofs folder",
+        "token": "beacon-74f2e5bf8e43de58d6debc32b1774e78"
+      },
+      {
+        "attempts": 0,
+        "buyer": "0xCE4714506F711B5245FbdBdb6B1dC597845a57C4",
+        "deadline": "2026-12-01T11:44:27Z",
+        "namespace": "https://raw.githubusercontent.com/Elinajafari/beacon/main/demo/proofs/",
+        "opened_at": "2026-12-01T11:40:27Z",
+        "paid_to": "buyer",
+        "price": "50000000000000000",
+        "proof_url": "",
+        "seller": "0x265FCF38351756b38E3154dB6C1b74262D42627d",
+        "settled_at": "2026-12-01T11:44:45Z",
+        "status": "refunded",
+        "title": "A deal nobody proves",
+        "token": "beacon-2870034362a6cdc01095562b72be73bf"
+      }
+    ],
+    "attempts": [
+      {
+        "attempts": [
+          {
+            "at": "2026-12-01T11:38:36Z",
+            "deal": 0,
+            "found": "no",
+            "id": 0,
+            "url": "https://raw.githubusercontent.com/Elinajafari/beacon/main/demo/proofs/deal-0-265fcf38-decoy.txt"
+          },
+          {
+            "at": "2026-12-01T11:40:01Z",
+            "deal": 0,
+            "found": "yes",
+            "id": 1,
+            "url": "https://raw.githubusercontent.com/Elinajafari/beacon/main/demo/proofs/deal-0-265fcf38-proof.txt"
+          }
+        ],
+        "title": "Prove control of the proofs folder"
+      },
+      {
+        "attempts": [],
+        "title": "A deal nobody proves"
+      }
+    ],
+    "owed": {
+      "buyer": "50000000000000000",
+      "seller": "50000000000000000"
+    },
+    "received": {
+      "buyer": "50000000000000000",
+      "seller": "50000000000000000"
+    },
+    "payouts": {
+      "buyer": [
+        {
+          "tx": "0x32a0c126a9d2736115d7fd527101d5666a70225fd54d00ae46d08bc36f4a3edd",
+          "value": "50000000000000000",
+          "created_at": "2026-12-01T11:45:19.568503+00:00"
+        }
+      ],
+      "seller": [
+        {
+          "tx": "0x760c0712a099e4e6325c89951352ed27e99329ee98f32c6be7aad892bbfd1242",
+          "value": "50000000000000000",
+          "created_at": "2026-12-01T11:40:38.443783+00:00"
+        }
+      ]
+    },
+    "held_after": "0",
+    "accounts": {
+      "buyer": "0xCE4714506F711B5245FbdBdb6B1dC597845a57C4",
+      "seller": "0x265FCF38351756b38E3154dB6C1b74262D42627d",
+      "stranger": "0x612F02338bf1FeCb6Fb9B603bdAE456E5A22F46D"
+    }
+  }
+}

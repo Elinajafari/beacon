@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .env
 demo_run.log
+demo_run.log
